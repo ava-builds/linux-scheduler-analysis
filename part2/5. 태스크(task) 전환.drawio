@@ -1,0 +1,82 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="第 1 页" id="6D78cx7BfvjY7UXeLhq8">
+    <mxGraphModel grid="1" page="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="_xbdZQtAo93D9yve1WVg-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;" value="context_switch(prev, next)" vertex="1">
+          <mxGeometry height="100" width="200" x="300" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="_xbdZQtAo93D9yve1WVg-2" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;" value="① 준비&lt;br style=&quot;margin: 0px; padding: 0px; color: rgb(51, 51, 51); font-family: &amp;quot;trebuchet ms&amp;quot;, verdana, arial, sans-serif; font-size: 16px; white-space: break-spaces; background-color: rgb(255, 255, 255);&quot;&gt;prepare_task_switch()" vertex="1">
+          <mxGeometry height="100" width="200" x="300" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="_xbdZQtAo93D9yve1WVg-3" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;" value="prev의 주소 공간 빌리기&lt;br style=&quot;margin: 0px; padding: 0px; color: rgb(51, 51, 51); font-family: &amp;quot;trebuchet ms&amp;quot;, verdana, arial, sans-serif; font-size: 16px; white-space: break-spaces; background-color: rgb(255, 255, 255);&quot;&gt;(lazy TLB)" vertex="1">
+          <mxGeometry height="100" width="200" x="150" y="584" as="geometry" />
+        </mxCell>
+        <mxCell id="_xbdZQtAo93D9yve1WVg-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;" value="&lt;div&gt;switch_mm_irqs_off()&lt;/div&gt;&lt;div&gt;(페이지 테이블 교체)&lt;/div&gt;" vertex="1">
+          <mxGeometry height="100" width="200" x="450" y="584" as="geometry" />
+        </mxCell>
+        <mxCell id="_xbdZQtAo93D9yve1WVg-5" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;" value="④ 정리&lt;br style=&quot;margin: 0px; padding: 0px; color: rgb(51, 51, 51); font-family: &amp;quot;trebuchet ms&amp;quot;, verdana, arial, sans-serif; font-size: 16px; white-space: break-spaces; background-color: rgb(255, 255, 255);&quot;&gt;finish_task_switch()&lt;br style=&quot;margin: 0px; padding: 0px; color: rgb(51, 51, 51); font-family: &amp;quot;trebuchet ms&amp;quot;, verdana, arial, sans-serif; font-size: 16px; white-space: break-spaces; background-color: rgb(255, 255, 255);&quot;&gt;rq 락 해제" vertex="1">
+          <mxGeometry height="100" width="200" x="300" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="_xbdZQtAo93D9yve1WVg-6" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.decision;whiteSpace=wrap;fontSize=18;" value="&lt;div&gt;② 주소 공간 전환&lt;/div&gt;&lt;div&gt;next는?&lt;/div&gt;" vertex="1">
+          <mxGeometry height="150" width="200" x="300" y="343" as="geometry" />
+        </mxCell>
+        <mxCell id="_xbdZQtAo93D9yve1WVg-9" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;" value="③ 레지스터·스택 전환&lt;br style=&quot;margin: 0px; padding: 0px; color: rgb(51, 51, 51); font-family: &amp;quot;trebuchet ms&amp;quot;, verdana, arial, sans-serif; font-size: 16px; white-space: break-spaces; background-color: rgb(255, 255, 255);&quot;&gt;switch_to()" vertex="1">
+          <mxGeometry height="100" width="200" x="300" y="758" as="geometry" />
+        </mxCell>
+        <mxCell id="_xbdZQtAo93D9yve1WVg-10" edge="1" parent="1" source="_xbdZQtAo93D9yve1WVg-1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="_xbdZQtAo93D9yve1WVg-2" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="90" y="160" as="sourcePoint" />
+            <mxPoint x="90" y="350" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_xbdZQtAo93D9yve1WVg-11" edge="1" parent="1" source="_xbdZQtAo93D9yve1WVg-2" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" target="_xbdZQtAo93D9yve1WVg-6" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="130" y="370" as="sourcePoint" />
+            <mxPoint x="130" y="560" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_xbdZQtAo93D9yve1WVg-12" edge="1" parent="1" source="_xbdZQtAo93D9yve1WVg-4" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="_xbdZQtAo93D9yve1WVg-9" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="60" y="80" as="sourcePoint" />
+            <mxPoint x="60" y="270" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_xbdZQtAo93D9yve1WVg-14" edge="1" parent="1" source="_xbdZQtAo93D9yve1WVg-6" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="_xbdZQtAo93D9yve1WVg-4" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="430" y="510" as="sourcePoint" />
+            <mxPoint x="650" y="480" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_xbdZQtAo93D9yve1WVg-15" connectable="0" parent="_xbdZQtAo93D9yve1WVg-14" style="edgeLabel;resizable=0;html=1;inheritText=1;;align=center;verticalAlign=middle;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="사용자 태스크&lt;br&gt;(User Task)" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="_xbdZQtAo93D9yve1WVg-16" edge="1" parent="1" source="_xbdZQtAo93D9yve1WVg-6" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;" target="_xbdZQtAo93D9yve1WVg-3" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="430" y="590" as="sourcePoint" />
+            <mxPoint x="530" y="590" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_xbdZQtAo93D9yve1WVg-17" connectable="0" parent="_xbdZQtAo93D9yve1WVg-16" style="edgeLabel;resizable=0;html=1;inheritText=1;;align=center;verticalAlign=middle;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="커널 스레드&lt;div&gt;(Kernel Thread)&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="_xbdZQtAo93D9yve1WVg-19" edge="1" parent="1" source="_xbdZQtAo93D9yve1WVg-3" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;entryX=0.25;entryY=0;entryDx=0;entryDy=0;" target="_xbdZQtAo93D9yve1WVg-9" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.2874" as="geometry">
+            <mxPoint x="220" y="190" as="sourcePoint" />
+            <mxPoint x="220" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_xbdZQtAo93D9yve1WVg-20" edge="1" parent="1" source="_xbdZQtAo93D9yve1WVg-9" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="_xbdZQtAo93D9yve1WVg-5" value="">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="330" y="10" as="sourcePoint" />
+            <mxPoint x="430" y="10" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_xbdZQtAo93D9yve1WVg-21" connectable="0" parent="_xbdZQtAo93D9yve1WVg-20" style="edgeLabel;resizable=0;html=1;inheritText=1;;align=center;verticalAlign=middle;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="여기서부터 next 실행" vertex="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
