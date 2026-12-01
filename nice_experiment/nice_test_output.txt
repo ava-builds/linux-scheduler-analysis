@@ -1,0 +1,7 @@
+CFS weight test: 10 s, both threads pinned to CPU 0
+
+nice     tid      CPU time(s)  measured   theory    
+0        21974    7.536        75.4     % 75.3     %
+5        21975    2.464        24.6     % 24.7     %
+
+CPU time ratio (nice0 / nice5): 3.06  (theory: 1024 / 335 = 3.06)
